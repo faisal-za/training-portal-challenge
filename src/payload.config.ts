@@ -1,6 +1,5 @@
 // storage-adapter-import-placeholder
 import { vercelPostgresAdapter } from '@payloadcms/db-vercel-postgres'
-import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { payloadCloudPlugin } from '@payloadcms/payload-cloud'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
@@ -11,10 +10,9 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { ContactUs } from './collections/ContactUs'
 import { Categories } from './collections/Categories'
-import { TrainingProgram } from './collections/TrainingPrograms'
-import { Courses } from './collections/Courses'
-import { Enrollments } from './collections/Enrollments'
+import { Projects } from './collections/Projects'
 
 import { Content } from './globals/Content'
 
@@ -73,9 +71,8 @@ export default buildConfig({
     fallback: true, // defaults to true
   },
   collections: [
-    TrainingProgram,
-    Courses,
-    Enrollments,
+    Projects,
+    ContactUs,
     Categories,
     Media,
     Users,
@@ -84,19 +81,14 @@ export default buildConfig({
     Content
   ],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '487asjdfioas$fsfsfsd',
+  secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  // db: vercelPostgresAdapter({
-  //   pool: {
-  //     connectionString: process.env.DATABASE_URI,
-  //   },
-  // }),
-  db: sqliteAdapter({
-    client: {
-      url: "file:./payload.db",
-    }
+  db: vercelPostgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URI,
+    },
   }),
   sharp,
   plugins: [

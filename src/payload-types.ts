@@ -67,9 +67,8 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    'training-programs': TrainingProgram;
-    courses: Course;
-    enrollments: Enrollment;
+    projects: Project;
+    'contact-us': ContactUs;
     categories: Category;
     media: Media;
     users: User;
@@ -77,15 +76,10 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {
-    'training-programs': {
-      courses: 'courses';
-    };
-  };
+  collectionsJoins: {};
   collectionsSelect: {
-    'training-programs': TrainingProgramsSelect<false> | TrainingProgramsSelect<true>;
-    courses: CoursesSelect<false> | CoursesSelect<true>;
-    enrollments: EnrollmentsSelect<false> | EnrollmentsSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'contact-us': ContactUsSelect<false> | ContactUsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -131,11 +125,11 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "training-programs".
+ * via the `definition` "projects".
  */
-export interface TrainingProgram {
+export interface Project {
   id: number;
-  title: string;
+  name: string;
   description: string;
   images?:
     | {
@@ -149,7 +143,6 @@ export interface TrainingProgram {
     title?: string | null;
     link?: string | null;
   };
-  start_date?: string | null;
   end_date?: string | null;
   more_details?:
     | {
@@ -158,11 +151,6 @@ export interface TrainingProgram {
       }[]
     | null;
   slug: string;
-  courses?: {
-    docs?: (number | Course)[];
-    hasNextPage?: boolean;
-    totalDocs?: number;
-  };
   updatedAt: string;
   createdAt: string;
 }
@@ -198,47 +186,20 @@ export interface Category {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "courses".
+ * via the `definition` "contact-us".
  */
-export interface Course {
+export interface ContactUs {
   id: number;
-  title: string;
-  description: string;
-  trainingProgram: number | TrainingProgram;
-  instructor?: string | null;
+  name: string;
+  email?: string | null;
+  phone?: string | null;
   /**
-   * Course duration in hours
+   * Select the category that best describes this project inquiry
    */
-  duration?: number | null;
-  startDate?: string | null;
-  endDate?: string | null;
-  /**
-   * Maximum number of students allowed
-   */
-  maxEnrollments?: number | null;
-  status: 'draft' | 'published' | 'closed';
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "enrollments".
- */
-export interface Enrollment {
-  id: number;
-  user: number | User;
-  trainingProgram: number | TrainingProgram;
-  status: 'pending' | 'approved' | 'rejected' | 'completed' | 'cancelled';
-  enrolledAt?: string | null;
-  completedAt?: string | null;
-  /**
-   * Course completion progress percentage
-   */
-  progress?: number | null;
-  /**
-   * Additional notes or comments
-   */
-  notes?: string | null;
+  projectType?: (number | null) | Category;
+  message: string;
+  clientIP?: string | null;
+  userAgent?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -248,7 +209,6 @@ export interface Enrollment {
  */
 export interface User {
   id: number;
-  role: 'admin' | 'trainee';
   updatedAt: string;
   createdAt: string;
   enableAPIKey?: boolean | null;
@@ -278,16 +238,12 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'training-programs';
-        value: number | TrainingProgram;
+        relationTo: 'projects';
+        value: number | Project;
       } | null)
     | ({
-        relationTo: 'courses';
-        value: number | Course;
-      } | null)
-    | ({
-        relationTo: 'enrollments';
-        value: number | Enrollment;
+        relationTo: 'contact-us';
+        value: number | ContactUs;
       } | null)
     | ({
         relationTo: 'categories';
@@ -345,10 +301,10 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "training-programs_select".
+ * via the `definition` "projects_select".
  */
-export interface TrainingProgramsSelect<T extends boolean = true> {
-  title?: T;
+export interface ProjectsSelect<T extends boolean = true> {
+  name?: T;
   description?: T;
   images?:
     | T
@@ -364,7 +320,6 @@ export interface TrainingProgramsSelect<T extends boolean = true> {
         title?: T;
         link?: T;
       };
-  start_date?: T;
   end_date?: T;
   more_details?:
     | T
@@ -373,39 +328,21 @@ export interface TrainingProgramsSelect<T extends boolean = true> {
         id?: T;
       };
   slug?: T;
-  courses?: T;
   updatedAt?: T;
   createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "courses_select".
+ * via the `definition` "contact-us_select".
  */
-export interface CoursesSelect<T extends boolean = true> {
-  title?: T;
-  description?: T;
-  trainingProgram?: T;
-  instructor?: T;
-  duration?: T;
-  startDate?: T;
-  endDate?: T;
-  maxEnrollments?: T;
-  status?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "enrollments_select".
- */
-export interface EnrollmentsSelect<T extends boolean = true> {
-  user?: T;
-  trainingProgram?: T;
-  status?: T;
-  enrolledAt?: T;
-  completedAt?: T;
-  progress?: T;
-  notes?: T;
+export interface ContactUsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  projectType?: T;
+  message?: T;
+  clientIP?: T;
+  userAgent?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -442,7 +379,6 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
-  role?: T;
   updatedAt?: T;
   createdAt?: T;
   enableAPIKey?: T;
