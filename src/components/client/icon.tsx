@@ -6,8 +6,14 @@ import { useTheme } from '@payloadcms/ui';
 
 const Logo = () => {
 
+    const { theme } = useTheme()
+
     return (
-        <h3>O</h3>
+        <Image
+            src={theme == "dark" ? DarkLogo : DarkLogo}
+            alt={'SVG Image'}
+
+        />
     );
 };
 

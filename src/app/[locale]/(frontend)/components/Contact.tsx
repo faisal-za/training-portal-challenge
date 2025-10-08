@@ -40,7 +40,7 @@ const Contact = ({ contact }: ContactProps) => {
     phone: z.string()
       .min(1, { message: 'Phone number is required' })
       .max(20, { message: 'Phone too long' }),
-    category: z.string().optional(),
+    projectType: z.string().optional(),
     message: z.string()
       .min(10, { message: t('form.validation.messageRequired') })
       .max(2000, { message: 'Message too long' }),
@@ -51,7 +51,7 @@ const Contact = ({ contact }: ContactProps) => {
       name: "",
       email: "",
       phone: "",
-      category: "",
+      projectType: "",
       message: "",
     },
   })
@@ -65,7 +65,7 @@ const Contact = ({ contact }: ContactProps) => {
         name: values.name.trim(),
         email: values.email?.trim(),
         phone: values.phone?.trim(),
-        category: values.category,
+        projectType: values.projectType,
         message: values.message.trim(),
       })
 
@@ -269,10 +269,10 @@ const Contact = ({ contact }: ContactProps) => {
                   />
                 </div>
 
-                {/* Category - Full Width */}
+                {/* Project Type - Full Width */}
                 <FormField
                   control={form.control}
-                  name="category"
+                  name="projectType"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-[#302c30] font-medium">{t('form.projectType')}</FormLabel>

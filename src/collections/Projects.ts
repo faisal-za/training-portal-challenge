@@ -1,33 +1,33 @@
 import type { CollectionConfig } from 'payload'
 import { revalidateProjects } from '@/hooks/revalidate'
 
-export const TrainingProgram: CollectionConfig = {
-    slug: 'training-programs',
+export const Projects: CollectionConfig = {
+    slug: 'projects',
     hooks: {
         afterChange: [revalidateProjects],
     },
     labels: {
         singular: {
-            en: 'Training Program',
-            ar: 'برنامج تدريبي',
+            en: 'Project',
+            ar: 'مشروع',
         },
         plural: {
-            en: 'Training Programs',
-            ar: 'البرامج التدريبية',
+            en: 'Projects',
+            ar: 'المشاريع',
         },
     },
     admin: {
-        useAsTitle: 'title',
+        useAsTitle: 'name',
     },
     fields: [
         {
-            name: 'title',
+            name: 'name',
             type: 'text',
             required: true,
             localized: true,
             label: {
-                en: 'Title',
-                ar: 'العنوان',
+                en: 'Name',
+                ar: 'الاسم',
             },
         },
         {
@@ -123,41 +123,21 @@ export const TrainingProgram: CollectionConfig = {
             ]
         },
         {
-            name: "start_date",
-            type: "date",
-            label: {
-                ar: "تاريخ البداية",
-                en: "Start Date"
-            },
-            admin: {
-                position: "sidebar",
-                date: {
-                    minDate: new Date().toISOString(),
-                    pickerAppearance: "dayOnly",
-                }
-            }
-        },
-        {
             name: "end_date",
             label: {
-                ar: "تاريخ الانتهاء",
+                ar: "تاريخ الإ‘نشاء",
                 en: "End Date"
             },
             type: "date",
             admin: {
                 position: "sidebar",
                 date: {
-                    minDate: new Date().toISOString(),
-                    pickerAppearance: "dayOnly",
+                    pickerAppearance: "monthOnly",
                 }
             }
         },
         {
             name: "more_details",
-            label: {
-                ar: "تفاصيل البرنامج",
-                en: "Program Details"
-            },
             type: "array",
             maxRows: 10,
             labels: {
@@ -191,18 +171,7 @@ export const TrainingProgram: CollectionConfig = {
                 ar: 'الرابط',
             },
             admin: {
-                readOnly: true,
                 position: 'sidebar',
-            },
-        },
-        {
-            name: 'courses',
-            type: 'join',
-            collection: 'courses',
-            on: 'trainingProgram',
-            label: {
-                en: 'Courses',
-                ar: 'الدورات',
             },
         },
     ],
