@@ -132,7 +132,7 @@ export const TrainingProgram: CollectionConfig = {
             admin: {
                 position: "sidebar",
                 date: {
-                    minDate: new Date().toISOString(),
+                    minDate: new Date(),
                     pickerAppearance: "dayOnly",
                 }
             }
@@ -147,7 +147,7 @@ export const TrainingProgram: CollectionConfig = {
             admin: {
                 position: "sidebar",
                 date: {
-                    minDate: new Date().toISOString(),
+                    minDate: new Date(),
                     pickerAppearance: "dayOnly",
                 }
             }
