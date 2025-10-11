@@ -3,6 +3,7 @@ import { cache } from 'react'
 import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
+import { Enrollment } from '@/payload-types';
 
 // Training Programs
 export async function getTrainingPrograms(locale?: string) {
@@ -112,11 +113,7 @@ export async function getUserEnrollments(userId: string | number) {
   }
 }
 
-export async function createEnrollment(data: {
-  user: string | number
-  trainingProgram: string | number
-  status?: string
-}) {
+export async function createEnrollment(data: Enrollment) {
   const payloadConfig = await config
   const payload = await getPayload({ config: payloadConfig })
 
