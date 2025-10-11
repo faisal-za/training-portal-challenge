@@ -52,7 +52,8 @@ export default buildConfig({
           emptyTrash: "تفريغ الأرشيف",
           noTrashResults: "لا توجد نتائج في الأرشيف",
           noResults: "لا توجد نتائج ...",
-          collapse: "إغلاق"
+          collapse: "إغلاق",
+          noOptions: "لا توجد خيارات"
         }
       }
     }
