@@ -3,32 +3,24 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
+import { QueryProvider } from '@/providers/query-provider'
 import type { Metadata } from 'next'
-import localFont from 'next/font/local'
+import { Cairo } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import '../globals.css'
 
-const latinoGothicLight = localFont({
-  src: '../../../public/fonts/Latino-Gothic-Font/LatinoGothic-Light.otf',
-  variable: '--font-latino-light',
-  weight: '300',
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  variable: '--font-cairo',
+  display: 'swap',
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
 })
 
-const latinoGothicRegular = localFont({
-  src: '../../../public/fonts/Latino-Gothic-Font/LatinoGothic-Regular.otf',
-  variable: '--font-latino-regular',
-  weight: '400',
-})
-
-const latinoGothicMedium = localFont({
-  src: '../../../public/fonts/Latino-Gothic-Font/LatinoGothic-Medium.otf',
-  variable: '--font-latino-medium',
-  weight: '500',
-})
-
-const latinoGothicBold = localFont({
-  src: '../../../public/fonts/Latino-Gothic-Font/LatinoGothic-Bold.otf',
-  variable: '--font-latino-bold',
-  weight: '700',
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
 })
 
 type Props = {
@@ -36,11 +28,7 @@ type Props = {
   params: Promise<{locale: string}>;
 };
 
-export async function generateMetadata({
-  params
-}: {
-  params: Promise<{locale: string}>
-}): Promise<Metadata> {
+export async function generateMetadata({params}: { params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'metadata'});
 
@@ -83,11 +71,13 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body
-        className={`${latinoGothicRegular.variable} ${latinoGothicLight.variable} ${latinoGothicMedium.variable} ${latinoGothicBold.variable} font-sans antialiased`}
+        className={`${cairo.variable} ${inter.variable} font-sans antialiased`}
       >
-        <NextIntlClientProvider messages={messages}>
-          {children}
-        </NextIntlClientProvider>
+        <QueryProvider>
+          <NextIntlClientProvider messages={messages}>
+            {children}
+          </NextIntlClientProvider>
+        </QueryProvider>
       </body>
     </html>
   );

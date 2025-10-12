@@ -1,18 +1,14 @@
 'use client';
 import React from 'react';
-import Logo from "public/Finaa-Logo.svg"
-import DarkLogo from "public/finaa-black.svg"
+import DarkLogo from "public/logo-icon.svg"
 import Image from 'next/image';
-import { useTheme } from '@payloadcms/ui';
 
 const Component = () => {
 
-    const { theme } = useTheme()
-
     return (
-        <div style={{ color: "black" }} >
+        <div  >
             <Image
-                src={theme == "dark" ? Logo : DarkLogo}
+                src={DarkLogo}
                 alt={'SVG Image'}
                 width={200}
                 height={100}

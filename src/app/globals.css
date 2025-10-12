@@ -187,27 +187,30 @@
   }
 }
 
-/* Finaa Brand Colors */
 :root {
-  --finaa-dark: #302c30;
-  --finaa-terracotta: #9c5748;
-  --finaa-olive: #505248;
-  --finaa-warm-gray: #f7f2ee;
+  --brand-primary: #6366f1;
+  --brand-secondary: #a5b4fc;
+  --brand-accent: #c7d2fe;
+  --brand-dark: #334155;
+  --brand-light: #f8fafc;
+  --brand-text: #475569;
+  --brand-bg: #fafafa;
 }
 
-/* Custom Font Classes */
-.font-latino-light {
-  font-family: var(--font-latino-light);
+/* Font configuration based on direction */
+html[dir="rtl"] body {
+  font-family: var(--font-cairo), sans-serif;
 }
 
-.font-latino-regular {
-  font-family: var(--font-latino-regular);
+html[dir="ltr"] body {
+  font-family: var(--font-inter), sans-serif;
 }
 
-.font-latino-medium {
-  font-family: var(--font-latino-medium);
+/* Custom Font Classes for manual override if needed */
+.font-cairo {
+  font-family: var(--font-cairo), sans-serif;
 }
 
-.font-latino-bold {
-  font-family: var(--font-latino-bold);
+.font-inter {
+  font-family: var(--font-inter), sans-serif;
 }

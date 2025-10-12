@@ -15,6 +15,7 @@ import { Categories } from './collections/Categories'
 import { TrainingProgram } from './collections/TrainingPrograms'
 import { Courses } from './collections/Courses'
 import { Enrollments } from './collections/Enrollments'
+import { Institutions } from './collections/Institutions'
 
 import { Content } from './globals/Content'
 
@@ -78,8 +79,9 @@ export default buildConfig({
     Courses,
     Enrollments,
     Categories,
-    Media,
+    Institutions,
     Users,
+    Media,
   ],
   globals: [
     Content
@@ -89,16 +91,16 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  // db: vercelPostgresAdapter({
-  //   pool: {
-  //     connectionString: process.env.DATABASE_URI,
-  //   },
-  // }),
-  db: sqliteAdapter({
-    client: {
-      url: "file:./payload.db",
-    }
+  db: vercelPostgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URI,
+    },
   }),
+  // db: sqliteAdapter({
+  //   client: {
+  //     url: "file:./payload.db",
+  //   }
+  // }),
   sharp,
   plugins: [
     payloadCloudPlugin(),

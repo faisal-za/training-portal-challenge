@@ -1,8 +1,6 @@
 import React from 'react'
 import Hero from './components/Hero'
-import Services from './components/Services'
-import Projects from './components/Projects'
-import WhyUsOption3 from './components/WhyUs'
+import Programs from './components/Programs'
 import Footer from './components/Footer'
 import { getCachedTrainingPrograms, getCachedCategories } from '@/lib/actions'
 import type { Metadata } from 'next'
@@ -19,10 +17,10 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
   const { locale } = await params
 
   return {
-    title: locale === 'ar' ? 'فِناء - بناء وتصميم' : 'Finaa - Design & Build',
+    title: locale === 'ar' ? 'منصة التعلم - برامج تدريبية احترافية' : 'Learning Platform - Professional Training Programs',
     description: locale === 'ar'
-      ? 'شركة متخصصة في التصميم المعماري والتطوير العقاري وإدارة المشاريع'
-      : 'Specialized company in architectural design, real estate development and project management',
+      ? 'منصة تعليمية متقدمة تقدم برامج تدريبية احترافية لتطوير مهاراتك وتعزيز مسيرتك المهنية'
+      : 'Advanced learning platform offering professional training programs to develop your skills and boost your career',
   }
 }
 
@@ -33,11 +31,9 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <>
-      <main className=" bg-white">
-        <Hero stats={[]} />
-        <Services services={[]} />
-        <Projects projects={trainingPrograms} categories={categories} />
-        <WhyUsOption3 stats={[]} />
+      <main className="bg-white">
+        <Hero />
+        <Programs projects={trainingPrograms} categories={categories} />
       </main>
       <Footer contact={undefined} socialLinks={undefined} />
     </>

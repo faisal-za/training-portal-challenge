@@ -14,12 +14,12 @@ import {
 import Autoplay from 'embla-carousel-autoplay'
 import { useLocale, useTranslations } from 'next-intl'
 
-interface ProjectCardProps {
+interface ProgramCardProps {
   project: any
   index: number
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
+const ProgramCard: React.FC<ProgramCardProps> = ({ project, index }) => {
   const [isExpanded, setIsExpanded] = useState(false)
   const [mainApi, setMainApi] = useState<CarouselApi>()
   const [thumbnailApi, setThumbnailApi] = useState<CarouselApi>()
@@ -514,4 +514,4 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   )
 }
 
-export default ProjectCard
+export default ProgramCard
